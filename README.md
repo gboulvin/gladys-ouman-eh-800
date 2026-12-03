@@ -1,8 +1,8 @@
 # Ouman EH-800
 
-Régulateurs de chauffage finlandais
+Local monitoring and control of Ouman EH-800 heating controllers (Finnish heating regulators).
 
-_Intégration Ouman EH-800 pour Gladys Assistant._
+_Intégration Ouman EH-800 pour Gladys Assistant : lecture et pilotage en local._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

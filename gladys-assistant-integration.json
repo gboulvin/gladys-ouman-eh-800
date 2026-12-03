@@ -3,177 +3,570 @@
   "type": "device",
   "name": "Ouman EH-800",
   "description": {
-    "en": "Régulateurs de chauffage finlandais",
-    "fr": "Intégration Ouman EH-800 pour Gladys Assistant.",
-    "de": "Ouman EH-800-Integration für Gladys Assistant.",
-    "es": "Integración de Ouman EH-800 para Gladys Assistant."
+    "en": "Monitor and control Ouman EH-800 heating controllers on your local network",
+    "fr": "Suivez et pilotez vos régulateurs de chauffage Ouman EH-800 en local",
+    "de": "Ouman EH-800-Heizungsregler im lokalen Netzwerk überwachen und steuern",
+    "es": "Supervise y controle reguladores de calefacción Ouman EH-800 en su red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ouman-eh-800:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ouman-eh-800/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the address of the controller's web interface and the account configured on it. The controller only speaks plain HTTP: keep it off the internet.",
+        "fr": "Indiquez l'adresse de l'interface web du régulateur et le compte configuré dessus. Le régulateur n'utilise que HTTP : ne l'exposez pas sur internet.",
+        "de": "Geben Sie die Adresse der Weboberfläche des Reglers und das dort eingerichtete Konto an. Der Regler spricht nur HTTP: nicht ins Internet stellen.",
+        "es": "Indique la dirección de la interfaz web del regulador y la cuenta configurada en él. Solo usa HTTP: no lo exponga a internet."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://ouman.fi/en/product/ouman-eh-800-and-eh-800b/",
+          "label": {
+            "en": "Ouman EH-800",
+            "fr": "Ouman EH-800",
+            "de": "Ouman EH-800",
+            "es": "Ouman EH-800"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "url",
+      "type": "string",
+      "label": {
+        "en": "Controller address",
+        "fr": "Adresse du régulateur",
+        "de": "Adresse des Reglers",
+        "es": "Dirección del regulador"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Address of the web interface, e.g. http://192.168.1.100",
+        "fr": "Adresse de l'interface web, ex. http://192.168.1.100",
+        "de": "Adresse der Weboberfläche, z. B. http://192.168.1.100",
+        "es": "Dirección de la interfaz web, p. ej. http://192.168.1.100"
+      },
+      "placeholder": {
+        "en": "e.g. http://192.168.1.100",
+        "fr": "ex. http://192.168.1.100",
+        "de": "z. B. http://192.168.1.100",
+        "es": "p. ej. http://192.168.1.100"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Nom d'utilisateur",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Account configured on the controller (needed to change settings).",
+        "fr": "Compte configuré sur le régulateur (nécessaire pour modifier les réglages).",
+        "de": "Auf dem Regler eingerichtetes Konto (zum Ändern der Einstellungen nötig).",
+        "es": "Cuenta configurada en el regulador (necesaria para cambiar ajustes)."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the controller is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du régulateur, en secondes (une minute minimum).",
+        "de": "Wie oft der Regler gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del regulador, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "home_away_changed",
+      "label": {
+        "en": "Home/away mode changed",
+        "fr": "Mode présence modifié",
+        "de": "Anwesenheitsmodus geändert",
+        "es": "Modo de presencia cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The controller switched between home, away and off.",
+        "fr": "Le régulateur est passé entre présent, absent et arrêt.",
+        "de": "Der Regler wechselte zwischen Zu Hause, Abwesend und Aus.",
+        "es": "El regulador cambió entre en casa, fuera y apagado."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présent",
+                "de": "Zu Hause",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absent",
+                "de": "Abwesend",
+                "es": "Fuera"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_raised",
+      "label": {
+        "en": "Controller alarm",
+        "fr": "Alarme du régulateur",
+        "de": "Alarm des Reglers",
+        "es": "Alarma del regulador"
+      },
+      "description": {
+        "en": "The controller reported a new alarm.",
+        "fr": "Le régulateur a signalé une nouvelle alarme.",
+        "de": "Der Regler hat einen neuen Alarm gemeldet.",
+        "es": "El regulador informó de una nueva alarma."
+      },
+      "variables": [
+        {
+          "key": "alarm",
+          "type": "string",
+          "label": {
+            "en": "Alarm identifier",
+            "fr": "Identifiant de l'alarme",
+            "de": "Alarmkennung",
+            "es": "Identificador de la alarma"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_home_away",
+      "label": {
+        "en": "Set home/away mode",
+        "fr": "Régler le mode présence",
+        "de": "Anwesenheitsmodus setzen",
+        "es": "Establecer modo de presencia"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch the controller between home, away and off.",
+        "fr": "Fait passer le régulateur entre présent, absent et arrêt.",
+        "de": "Schaltet den Regler zwischen Zu Hause, Abwesend und Aus um.",
+        "es": "Cambia el regulador entre en casa, fuera y apagado."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "default": "home",
+          "options": [
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présent",
+                "de": "Zu Hause",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absent",
+                "de": "Abwesend",
+                "es": "Fuera"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Gesetzter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_operation_mode",
+      "label": {
+        "en": "Set circuit operation mode",
+        "fr": "Régler le mode d'un circuit",
+        "de": "Betriebsart eines Kreises setzen",
+        "es": "Establecer modo de un circuito"
+      },
+      "description": {
+        "en": "Choose how a heating circuit runs (automatic, drop, standby...).",
+        "fr": "Choisit le fonctionnement d'un circuit (auto, abaissement, veille...).",
+        "de": "Legt fest, wie ein Heizkreis läuft (Automatik, Absenkung, Standby...).",
+        "es": "Elige cómo funciona un circuito (auto, descenso, espera...)."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "circuit",
+          "type": "select",
+          "label": {
+            "en": "Heating circuit",
+            "fr": "Circuit de chauffage",
+            "de": "Heizkreis",
+            "es": "Circuito de calefacción"
+          },
+          "required": true,
+          "default": "l1",
+          "options": [
+            {
+              "value": "l1",
+              "label": {
+                "en": "Circuit 1 (L1)",
+                "fr": "Circuit 1 (L1)",
+                "de": "Kreis 1 (L1)",
+                "es": "Circuito 1 (L1)"
+              }
+            },
+            {
+              "value": "l2",
+              "label": {
+                "en": "Circuit 2 (L2)",
+                "fr": "Circuit 2 (L2)",
+                "de": "Kreis 2 (L2)",
+                "es": "Circuito 2 (L2)"
+              }
+            }
+          ]
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "de": "Automatik",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "temperature_drop",
+              "label": {
+                "en": "Temperature drop",
+                "fr": "Abaissement",
+                "de": "Temperaturabsenkung",
+                "es": "Descenso de temperatura"
+              }
+            },
+            {
+              "value": "big_temperature_drop",
+              "label": {
+                "en": "Big temperature drop",
+                "fr": "Grand abaissement",
+                "de": "Große Absenkung",
+                "es": "Gran descenso"
+              }
+            },
+            {
+              "value": "nominal",
+              "label": {
+                "en": "Nominal temperature",
+                "fr": "Température nominale",
+                "de": "Nenntemperatur",
+                "es": "Temperatura nominal"
+              }
+            },
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "manual_valve",
+              "label": {
+                "en": "Manual valve control",
+                "fr": "Vanne manuelle",
+                "de": "Manuelle Ventilsteuerung",
+                "es": "Válvula manual"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Gesetzter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_room_setpoint",
+      "label": {
+        "en": "Set room temperature setpoint",
+        "fr": "Régler la consigne de la pièce",
+        "de": "Raumsolltemperatur setzen",
+        "es": "Establecer consigna de la habitación"
+      },
+      "description": {
+        "en": "Set the room setpoint of a circuit that has a room sensor.",
+        "fr": "Règle la consigne d'un circuit équipé d'une sonde d'ambiance.",
+        "de": "Setzt den Raumsollwert eines Kreises mit Raumfühler.",
+        "es": "Fija la consigna de un circuito con sonda de ambiente."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "circuit",
+          "type": "select",
+          "label": {
+            "en": "Heating circuit",
+            "fr": "Circuit de chauffage",
+            "de": "Heizkreis",
+            "es": "Circuito de calefacción"
+          },
+          "required": true,
+          "default": "l1",
+          "options": [
+            {
+              "value": "l1",
+              "label": {
+                "en": "Circuit 1 (L1)",
+                "fr": "Circuit 1 (L1)",
+                "de": "Kreis 1 (L1)",
+                "es": "Circuito 1 (L1)"
+              }
+            },
+            {
+              "value": "l2",
+              "label": {
+                "en": "Circuit 2 (L2)",
+                "fr": "Circuit 2 (L2)",
+                "de": "Kreis 2 (L2)",
+                "es": "Circuito 2 (L2)"
+              }
+            }
+          ]
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 21,
+          "min": 5,
+          "max": 50
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Applied setpoint (°C)",
+            "fr": "Consigne appliquée (°C)",
+            "de": "Gesetzter Sollwert (°C)",
+            "es": "Consigna aplicada (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Read the controller now",
+        "fr": "Lire le régulateur maintenant",
+        "de": "Regler jetzt auslesen",
+        "es": "Leer el regulador ahora"
+      },
+      "description": {
+        "en": "Read the controller and return the outside temperature.",
+        "fr": "Lit le régulateur et renvoie la température extérieure.",
+        "de": "Liest den Regler und liefert die Außentemperatur.",
+        "es": "Lee el regulador y devuelve la temperatura exterior."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "outside_temperature",
+          "type": "number",
+          "label": {
+            "en": "Outside temperature (°C)",
+            "fr": "Température extérieure (°C)",
+            "de": "Außentemperatur (°C)",
+            "es": "Temperatura exterior (°C)"
+          }
+        },
+        {
+          "key": "home_away",
+          "type": "string",
+          "label": {
+            "en": "Home/away mode",
+            "fr": "Mode présence",
+            "de": "Anwesenheitsmodus",
+            "es": "Modo de presencia"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "heating_status",
+      "label": {
+        "en": "Heating status",
+        "fr": "État du chauffage",
+        "de": "Heizungsstatus",
+        "es": "Estado de la calefacción"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Outside, supply and room temperatures, current mode and home/away shortcuts.",
+        "fr": "Températures extérieure, départ et pièce, mode actuel et raccourcis présence.",
+        "de": "Außen-, Vorlauf- und Raumtemperatur, aktueller Modus und Anwesenheits-Schalter.",
+        "es": "Temperaturas exterior, ida y habitación, modo actual y atajos de presencia."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }
