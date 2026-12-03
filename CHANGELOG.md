@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Ouman EH-800 integration: local HTTP client of the controller, devices for the controller (outside temperature) and for circuit 1 and, when installed, circuit 2 (supply water, valve, room temperature, adjustable room setpoint), with automatic detection of circuit 2 and of the room sensors.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and example scenes of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ouman-eh-800/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ouman-eh-800/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ouman-eh-800/releases/tag/v1.1.0
