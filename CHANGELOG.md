@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Ouman EH-800 integration, created from the Gladys JavaScript template.
+- First version of the Ouman EH-800 integration: local HTTP client of the controller, devices for the controller (outside temperature) and for circuit 1 and, when installed, circuit 2 (supply water, valve, room temperature, adjustable room setpoint), with automatic detection of circuit 2 and of the room sensors.
+- Scene triggers `home_away_changed` and `alarm_raised`, scene actions to set the home/away mode, the circuit operation mode and the room setpoint or to read the controller, a "Heating status" dashboard widget, and a "Test the connection" button.
+- Documentation and manifest texts in English, French, German and Spanish, and a cover image.
+
+### Removed
+
+- The demo devices, weather provider and example scenes of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ouman-eh-800/commits/main
