@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Ouman EH-800",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Régulateurs de chauffage finlandais",
+    "fr": "Intégration Ouman EH-800 pour Gladys Assistant.",
+    "de": "Ouman EH-800-Integration für Gladys Assistant.",
+    "es": "Integración de Ouman EH-800 para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-ouman-eh-800:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ouman-eh-800/main/cover.png",
+  "categories": ["climate"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
